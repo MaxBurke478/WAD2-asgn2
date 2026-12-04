@@ -77,3 +77,60 @@ export const signup = async (username, password) => {
     });
     return response.json();
 };
+
+export const getReviews = async () => {
+    const response = await fetch(
+        `http://localhost:8080/api/reviews`, {
+            headers: {
+                'Authorization': window.localStorage.getItem('token')
+            }
+        }
+    )
+    return response.json();
+};
+
+
+export const addReview = async(data) => {
+    const res = await fetch(
+        `http://localhost:8080/api/reviews`,
+        {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': window.localStorage.getItem('token')
+            },
+            body: JSON.stringify(data)
+        }
+    )
+        return res.json();
+};
+
+
+export const deleteReview = async (id) => {
+    const res =  fetch(
+        `http://localhost:8080/api/reviews/${id}`,
+        {
+            method: 'DELETE',
+            headers: {
+                'Authorization': window.localStorage.getItem('token')
+            }
+        }
+    )
+    return res;
+};
+
+
+export const updateReview = async (data) => {
+    const res = await fetch(
+        `http://localhost:8080/api/reviews/${data._id}`,
+        {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': window.localStorage.getItem('token')
+            },
+            body: JSON.stringify(data)
+        }
+    )
+        return res.json();
+};
