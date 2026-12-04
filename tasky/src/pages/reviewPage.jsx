@@ -81,9 +81,7 @@ function ReviewPage() {
               dateWatched={review.dateWatched}
               review={review.review}
               rating={review.rating}
-              done={review.done}
               key={review._id}
-              markDone={() => doneHandler(index)}
               deleteReview={() => deleteHandler(index)}
             />
           ))}

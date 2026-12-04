@@ -3,6 +3,7 @@ import LoginPage from "./pages/loginPage";
 import SignupPage from "./pages/signupPage";
 import TasksPage from "./pages/tasksPage";
 import StartPage from "./pages/startPage";
+import ReviewPage from "./pages/reviewPage";
 import ProfilePage from "./pages/profilePage";
 import AuthContextProvider from "./contexts/authContext";
 import ProtectedRoutes from "./protectedRoutes";
@@ -22,6 +23,7 @@ import Header from "./components/siteHeader";
           <Route path="/login" element={< LoginPage />} />
           <Route path="/signup" element={< SignupPage />} />
           <Route path="/profile" element={< ProfilePage />} />
+          <Route path="/reviews" element={< ReviewPage />} />
           <Route element={<ProtectedRoutes />}>
             <Route path="/tasks" element={< TasksPage />} />
           </Route>
