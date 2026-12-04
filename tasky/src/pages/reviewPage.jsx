@@ -1,7 +1,7 @@
 import Review from '../components/Review';
 import AddReviewForm from '../components/reviewForm';
 import { useState, useEffect } from 'react';
-import { getReviews, addReview, deleteReview, updateReview } from "../api/tasky-api";
+import { getReviews, addReview, deleteReview } from "../api/tasky-api";
 import Grid from '@mui/material/Grid';
 import Container from '@mui/material/Container';
 
@@ -24,12 +24,6 @@ function ReviewPage() {
 
   //console.log(formState);
 
-  const doneHandler = (ReviewIndex) => {
-    const reviews = [...reviewState.reviews];
-    reviews[ReviewIndex].done = !reviews[ReviewIndex].done;
-    updateReview(reviews[ReviewIndex]);
-    setReviewState({ reviews });
-  }
 
   const deleteHandler = (ReviewIndex) => {
     const reviews = [...reviewState.reviews];
@@ -53,7 +47,7 @@ function ReviewPage() {
         form.review = event.target.value;
         break;
       case "rating":
-        form.rating = event.target.value;
+        form.rating = Number(event.target.value);
         break;
       default:
         form = formState;

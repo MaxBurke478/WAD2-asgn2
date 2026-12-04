@@ -30,7 +30,7 @@ return <Grid
     }}
   >
     <CardHeader
-      movieName={props.movieName}
+      title={props.movieName}
       sx={{
         backgroundColor: 'white',
         borderRadius: '3px',
@@ -54,7 +54,7 @@ return <Grid
           variant="subtitle2"
           color="text.primary"
         >
-          Watched: {props.dateWatched}
+          Watched: {new Date(props.dateWatched).toLocaleDateString()}
         </Typography>
       </Box>
 
@@ -89,15 +89,6 @@ return <Grid
         padding: '20px'
       }}
     >
-      <Button
-        variant="contained"
-        size="small"
-        color="success"
-        onClick={props.markDone}
-      >
-       <CheckIcon /> Done
-      </Button>
-
       <Button
         variant="contained"
         size="small"
