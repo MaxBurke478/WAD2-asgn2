@@ -17,7 +17,7 @@ const TaskSchema = new Schema({
 
 });
 const dateValidator = (date) => {
-  return date > new Date(); 
+  return date <= new Date(); 
 }
 TaskSchema.path("deadline").validate(dateValidator);
 
