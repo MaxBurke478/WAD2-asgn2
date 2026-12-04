@@ -1,0 +1,119 @@
+import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
+import Card from '@mui/material/Card';
+import CardActions from '@mui/material/CardActions';
+import CardContent from '@mui/material/CardContent';
+import CardHeader from '@mui/material/CardHeader';
+import Grid from '@mui/material/Grid';
+import Typography from '@mui/material/Typography';
+import AddIcon from '@mui/icons-material/Add';
+import CheckIcon from '@mui/icons-material/Check';
+import DeleteIcon from '@mui/icons-material/Delete';
+import WarningAmberIcon from '@mui/icons-material/WarningAmber';
+
+
+
+
+
+const Review = (props) => {
+    
+
+
+return <Grid
+  key={props.id}
+  size={{ xs: 12, sm: 6, md: 4 }}
+>
+  <Card
+    sx={{
+      backgroundColor: props.done ? 'lightgrey' : 'lightblue',
+      padding: '20px'
+    }}
+  >
+    <CardHeader
+      movieName={props.movieName}
+      sx={{
+        backgroundColor: 'white',
+        borderRadius: '3px',
+        padding: '20px',
+        textAlign: 'center'
+      }}
+    />
+
+    <CardContent>
+      <Box
+        sx={{
+          display: 'flex',
+          justifyContent: 'center',
+          alignItems: 'baseline',
+          mb: 2,
+          padding: '20px'
+        }}
+      >
+        <Typography
+          component="p"
+          variant="subtitle2"
+          color="text.primary"
+        >
+          Watched: {props.dateWatched}
+        </Typography>
+      </Box>
+
+      <Typography
+        component="p"
+        variant="subtitle1"
+        align="center"
+        sx={{ fontStyle: 'italic' }}
+      >
+        {props.review}
+      </Typography>
+      
+<Typography
+  component="p"
+  variant="subtitle1"
+  align="center"
+  sx={{
+    backgroundColor:
+      props.rating === 5 ? "gold" : props.rating === 4 ? "yellow" : "green",
+    color: "white",
+    padding: "5px",
+    borderRadius: "5px",
+  }}
+>
+  Rating: {props.rating}
+</Typography>
+    </CardContent>
+
+    <CardActions
+      sx={{
+        justifyContent: 'space-between',
+        padding: '20px'
+      }}
+    >
+      <Button
+        variant="contained"
+        size="small"
+        color="success"
+        onClick={props.markDone}
+      >
+       <CheckIcon /> Done
+      </Button>
+
+      <Button
+        variant="contained"
+        size="small"
+        color="error"
+        onClick={props.deleteReview}
+      >
+        <DeleteIcon /> Delete
+      </Button>
+    </CardActions>
+  </Card>
+</Grid>
+
+
+
+
+
+
+}
+export default Review;
