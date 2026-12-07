@@ -3,7 +3,7 @@ import { AuthContext } from '../contexts/authContext';
 import { Link } from "react-router";
 import { Container, Typography,Grid } from "@mui/material";
 import Review from '../components/Review';
-import getReviews from '../api/tasky-api';
+import {getReviews, likeReview  } from '../api/tasky-api';
 
 const StartPage = () => {
     const context = useContext(AuthContext);
@@ -18,6 +18,12 @@ const StartPage = () => {
             setReviews([]);
         }
     }, [context.isAuthenticated]);
+
+const likeHandler = async (id) => {
+    await likeReview(id);
+    const updatedReviews = await getReviews();
+    setReviews(updatedReviews);
+};
 
     return (
         <Container sx={{ textAlign: 'center' }}>
@@ -38,6 +44,8 @@ const StartPage = () => {
                             review={review.review}
                             rating={review.rating}
                             username={review.userId?.username}
+                            likes={review.likes?.length || 0}
+                            likeReview={() => likeHandler(review._id)}
                         />
                  ))}
                 </Grid>

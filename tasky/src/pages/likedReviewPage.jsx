@@ -37,6 +37,7 @@ function LikedReviewPage() {
               rating={review.rating}
               key={review._id}
               username={review.userId?.username}
+              likes={review.likes?.length || 0}
             />
           ))}
         </Grid>
