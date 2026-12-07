@@ -1,7 +1,7 @@
 import Review from '../components/Review';
 import AddReviewForm from '../components/reviewForm';
 import { useState, useEffect } from 'react';
-import { getReviews, addReview, deleteReview } from "../api/tasky-api";
+import { getMyReviews, addReview, deleteReview } from "../api/tasky-api";
 import Grid from '@mui/material/Grid';
 import Container from '@mui/material/Container';
 
@@ -10,7 +10,7 @@ function ReviewPage() {
   const [reviewState, setReviewState] = useState({ reviews: [] });
 
   useEffect(() => {
-    getReviews().then(reviews => {
+    getMyReviews().then(reviews => {
       setReviewState({ reviews: reviews });
     });
   }, []);

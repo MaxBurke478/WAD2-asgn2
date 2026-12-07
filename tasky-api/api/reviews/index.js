@@ -5,12 +5,29 @@ import asyncHandler from 'express-async-handler';
 const router = express.Router(); // eslint-disable-line
 
 
-// Get a user's tasks
+//get all reviews
 router.get('/', async (req, res) => {
+    const reviews = await Review.find().populate('userId', 'username').sort({ created_at: -1 });
+    res.status(200).json(reviews);
+});
+
+// Get a user's reviews
+router.get('/mine', async (req, res) => {
     console.log(req.user);
     const reviews = await Review.find({ userId: `${req.user._id}`});
     res.status(200).json(reviews);
 });
+
+//get a users liked reviews
+router.get('/liked', async (req, res) => {
+    const reviews = await Review.find({
+        likes: req.user._id
+    })
+    .populate('userId', 'username');
+
+    res.status(200).json(reviews);
+});
+
 
 // create a task
 router.post('/', asyncHandler(async (req, res) => {

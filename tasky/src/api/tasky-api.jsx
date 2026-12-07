@@ -89,6 +89,24 @@ export const getReviews = async () => {
     return response.json();
 };
 
+export const getMyReviews = async () => {
+    const response = await fetch('http://localhost:8080/api/reviews/mine', {
+        headers: {
+            'Authorization': window.localStorage.getItem('token')
+        }
+    });
+    return response.json();
+};
+
+export const getLikedReviews = async () => {
+    const response = await fetch('http://localhost:8080/api/reviews/liked', {
+        headers: {
+            'Authorization': window.localStorage.getItem('token')
+        }
+    });
+    return response.json();
+};
+
 
 export const addReview = async(data) => {
     const res = await fetch(
