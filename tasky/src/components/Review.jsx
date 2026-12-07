@@ -100,7 +100,8 @@ return <Grid
     <CardActions
       sx={{
         justifyContent: 'space-between',
-        padding: '20px'
+        padding: '12px 8px 4px',
+        borderTop: '1px solid rgba(0, 0, 0, 0.12)',
       }}
     >
       {props.showDelete && (
