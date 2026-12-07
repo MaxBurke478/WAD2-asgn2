@@ -26,8 +26,20 @@ return <Grid
 >
   <Card
     sx={{
-      backgroundColor: props.done ? 'lightgrey' : 'lightblue',
-      padding: '20px'
+      backgroundColor: 'lightblue',
+      colour: 'white',
+      border: '1px solid black',
+      borderRadius: '5px',
+      padding: '10px',
+      height: '100%',
+      display: 'flex',
+      flexDirection: 'column',
+      transition: '0.2s',
+      '&:hover': {
+        transform: 'translateY(-4px)',
+        borderColor: '#c49724',
+        boxShadow: '0 6px 18px rgba(0,0,0,0.25)'
+       }
     }}
   >
     <CardHeader
@@ -110,10 +122,6 @@ return <Grid
     </CardActions>
   </Card>
 </Grid>
-
-
-
-
 
 
 }
