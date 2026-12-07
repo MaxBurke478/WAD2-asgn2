@@ -70,5 +70,36 @@ router.delete('/:id', async (req, res) => {
     }
 });
 
+//adds a user to the likes array of a review
+router.post('/:id/like', async (req, res) => {
+    const review = await Review.findByIdAndUpdate(
+        req.params.id,
+        {
+            $addToSet: { likes: req.user._id }
+        },
+        { new: true }
+    );
+    if (!review) {
+        return res.status(404).json({ msg: 'Review not found' });
+    }
+    res.status(200).json(review);
+});
+
+//removes a users like from the review
+router.delete('/:id/like', async (req, res) => {
+    const review = await Review.findByIdAndUpdate(
+        req.params.id,
+        {
+            $pull: { likes: req.user._id }
+        },
+        { new: true }
+    );
+    if (!review) {
+        return res.status(404).json({ msg: 'Review not found' });
+    }
+    res.status(200).json(review);
+});
+
+
 
 export default router;

@@ -8,6 +8,7 @@ import Grid from '@mui/material/Grid';
 import Typography from '@mui/material/Typography';
 import AddIcon from '@mui/icons-material/Add';
 import CheckIcon from '@mui/icons-material/Check';
+import FavoriteIcon from '@mui/icons-material/Favorite';
 import DeleteIcon from '@mui/icons-material/Delete';
 import WarningAmberIcon from '@mui/icons-material/WarningAmber';
 
@@ -31,6 +32,7 @@ return <Grid
   >
     <CardHeader
       title={props.movieName}
+      subheader={`Reviewed by ${props.username}`}
       sx={{
         backgroundColor: 'white',
         borderRadius: '3px',
@@ -97,6 +99,12 @@ return <Grid
       >
         <DeleteIcon /> Delete
       </Button>
+      <Button
+    onClick={props.likeReview}
+    color="error">
+    <FavoriteIcon />
+    {props.likes} Likes
+</Button>
     </CardActions>
   </Card>
 </Grid>

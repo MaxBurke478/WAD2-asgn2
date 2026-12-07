@@ -108,6 +108,31 @@ export const getLikedReviews = async () => {
 };
 
 
+export const likeReview = async (id) => {
+    const response = await fetch(
+        `http://localhost:8080/api/reviews/${id}/like`,
+        {
+            method: 'POST',
+            headers: {
+                'Authorization': window.localStorage.getItem('token')
+            }
+        });
+    return response.json();
+};
+
+export const unlikeReview = async (id) => {
+    const response = await fetch(
+        `http://localhost:8080/api/reviews/${id}/like`,
+        {
+            method: 'DELETE',
+            headers: {
+                'Authorization': window.localStorage.getItem('token')
+            }
+        }
+    );
+    return response.json();
+};
+
 export const addReview = async(data) => {
     const res = await fetch(
         `http://localhost:8080/api/reviews`,
