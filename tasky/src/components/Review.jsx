@@ -91,6 +91,7 @@ return <Grid
         padding: '20px'
       }}
     >
+      {props.showDelete && (
       <Button
         variant="contained"
         size="small"
@@ -99,6 +100,7 @@ return <Grid
       >
         <DeleteIcon /> Delete
       </Button>
+      )}
       <Button
     onClick={props.likeReview}
     color="error">

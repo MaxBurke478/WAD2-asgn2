@@ -82,6 +82,7 @@ function ReviewPage() {
               review={review.review}
               rating={review.rating}
               key={review._id}
+              showDelete={true}
               deleteReview={() => deleteHandler(index)}
             />
           ))}
