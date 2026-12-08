@@ -52,7 +52,7 @@ const likeHandler = async (id) => {
                 </>
             ) : (
                 <Typography variant="h6">
-                    <Link to="/login">Login</Link> or <Link to="/signup">Signup</Link> to create tasks!
+                    <Link to="/login">Login</Link> or <Link to="/signup">Signup</Link> to create reviews!!
                 </Typography>
             )}
         </Container>

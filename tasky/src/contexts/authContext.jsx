@@ -27,7 +27,7 @@ const AuthContextProvider = (props) => {
 
   const register = async (username, password) => {
     const result = await signup(username, password);
-    return result.success;
+    return result;
   };
 
   const signout = () => {
